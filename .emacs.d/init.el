@@ -18,6 +18,119 @@
 (add-to-list 'custom-theme-load-path (expand-file-name "themes" user-emacs-directory))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; KEYBOARD SHORTCUTS
+
+;; --- Use hippie-expand instead of dabbrev-expand ---
+(global-set-key (kbd "M-/") 'hippie-expand)
+
+;; --- We don't need a freaking mouse wheel ---
+(mouse-wheel-mode -1)
+(global-set-key (kbd "<mouse-4>") 'ignore)
+(global-set-key (kbd "<mouse-5>") 'ignore)
+(global-set-key (kbd "<wheel-up>") 'ignore)
+(global-set-key (kbd "<wheel-down>") 'ignore)
+
+;; --- Caps_Lock - (via xmodmap) -> F13 -> Hyper ---
+(global-set-key (kbd "<f13>") 'ignore)
+(define-key key-translation-map (kbd "<f13>") 'event-apply-hyper-modifier)
+
+(require 'windmove)
+(windmove-default-keybindings 'hyper)
+(require 'framemove)
+(setq framemove-hook-into-windmove t)
+
+(global-set-key (kbd "C-z") 'undo)
+
+(global-set-key (kbd "C-<up>") (lambda () (interactive) (scroll-down 1)))
+(global-set-key (kbd "C-<down>") (lambda () (interactive) (scroll-up 1)))
+(global-set-key (kbd "C-<left>") (lambda () (interactive) (scroll-right 1)))
+(global-set-key (kbd "C-<right>") (lambda () (interactive) (scroll-left 1)))
+
+(global-set-key (kbd "M-<up>")
+                (lambda () (interactive) (scroll-other-window-down 1)))
+(global-set-key (kbd "M-<down>")
+                (lambda () (interactive) (scroll-other-window 1)))
+
+(global-set-key (kbd "<f12>") 'toggle-truncate-lines)
+
+(global-set-key (kbd "C-<prior>")
+                (lambda () (interactive) (move-to-window-line 0)))
+(global-set-key (kbd "C-<next>")
+                (lambda () (interactive) (move-to-window-line -1)))
+
+(global-set-key (kbd "C-<tab>")
+                (lambda (arg) "Insert TAB." (interactive "p") (insert-tab arg)))
+
+;; https://www.emacswiki.org/emacs/SearchAtPoint#h5o-7
+(global-set-key (kbd "M-b") (lambda (arg) "\
+Move point to the previous position that is the beggining of a symbol."
+                              (interactive "p") (forward-symbol (- arg))))
+(global-set-key (kbd "M-f") 'forward-symbol)
+
+(global-set-key (kbd "C-S-s") 'isearch-forward-symbol-at-point)
+
+(global-set-key (kbd "C-c C-o") 'browse-url-at-point)
+
+;; --- Show file corresponding to the buffer ---
+(global-set-key (kbd "S-<f12>")
+                (lambda () "Show current buffer file path."
+                  (interactive)
+                  (or (message buffer-file-name)
+                      (message "This buffer is not a file!"))))
+
+;; --- Reload buffer ---
+(global-set-key (kbd "<f5>")
+                (lambda () "Reload buffer from disk if modified."
+                  (interactive)
+                  (revert-buffer t (not (buffer-modified-p)) t)))
+
+;; --- Frequently used files ---
+(global-set-key (kbd "\e\ei") (lambda () (interactive) (find-file user-init-file)))
+(global-set-key (kbd "\e\es") (lambda () (interactive) (switch-to-buffer "*scratch*")))
+(global-set-key (kbd "\e\ee") (lambda () (interactive) (find-file (expand-file-name "experimental/experimental.el" user-emacs-directory))))
+
+;; --- Insert key ---
+;; I keep accidentally hitting that damn key
+(global-set-key (kbd "<insert>") (lambda () (interactive) (overwrite-mode -1)))
+(global-set-key (kbd "C-x <insert>") 'overwrite-mode)
+
+;; --- Switch buffers ---
+(global-set-key (kbd "H-b") 'switch-to-buffer)
+(global-set-key (kbd "H-B") 'switch-to-buffer)
+
+;; --- Kill buffers ---
+(global-set-key (kbd "C-x k") 'kill-buffer)
+(global-set-key (kbd "C-x K") 'kill-current-buffer)
+(global-set-key (kbd "H-k") 'kill-buffer)
+(global-set-key (kbd "H-K") 'kill-current-buffer)
+
+;; -- Never kill *scratch* or *Messages* --
+(with-current-buffer "*scratch*"
+  (emacs-lock-mode 'kill))
+(with-current-buffer "*Messages*"
+  (emacs-lock-mode 'kill))
+
+;; --- find/save/exit ---
+(global-set-key (kbd "H-s") 'save-buffer)
+(global-set-key (kbd "H-f") 'find-file)
+(global-set-key (kbd "H-Q") 'save-buffers-kill-terminal)
+
+;; -- frames/windows --
+(unless (string= (getenv "WINDOW_MANAGER") "emacs")
+  (global-set-key (kbd "H-n") 'make-frame-command))
+(global-set-key (kbd "H-0")
+                (lambda () "Delete window or delete frame if there is only one window."
+                  (interactive)
+                  (if (one-window-p)
+                      (if (string= (getenv "WINDOW_MANAGER") "emacs")
+                          (message "Refusing to delete the last window")
+                        (delete-frame))
+                    (delete-window))))
+(global-set-key (kbd "H-1") 'delete-other-windows)
+(global-set-key (kbd "H-2") 'split-window-below)
+(global-set-key (kbd "H-3") 'split-window-horizontally)
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; PREFERENCES
 
 (desktop-save-mode)                     ; restore desktop, except
