@@ -71,6 +71,8 @@ Move point to the previous position that is the beggining of a symbol."
 
 (global-set-key (kbd "C-c C-o") 'browse-url-at-point)
 
+(global-set-key (kbd "M-]") 'goto-match-paren)
+
 ;; --- Show file corresponding to the buffer ---
 (global-set-key (kbd "S-<f12>")
                 (lambda () "Show current buffer file path."
@@ -83,6 +85,16 @@ Move point to the previous position that is the beggining of a symbol."
                 (lambda () "Reload buffer from disk if modified."
                   (interactive)
                   (revert-buffer t (not (buffer-modified-p)) t)))
+
+;; --- Symbol highlighting ---
+(global-set-key (kbd "H-H") 'highlight-symbol-all-windows)
+(global-set-key (kbd "H-h") 'highlight-symbol)
+
+(global-set-key (kbd "H-U") 'unhighlight-symbol-all-windows)
+(global-set-key (kbd "H-u") 'unhighlight-symbol)
+
+(global-set-key (kbd "H-A") 'unhighlight-all-windows)
+(global-set-key (kbd "H-a") 'unhighlight)
 
 ;; --- Frequently used files ---
 (global-set-key (kbd "\e\ei") (lambda () (interactive) (find-file user-init-file)))
@@ -243,6 +255,88 @@ Move point to the previous position that is the beggining of a symbol."
                       :background "#80aaff"
                       :foreground "#80aaff")
   (backtrace))
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; DEFUNs
+
+;; https://www.emacswiki.org/emacs/NavigatingParentheses
+(defun goto-match-paren ()
+  "Go to the matching parenthesis if on parenthesis.
+Else go to the opening parenthesis one level up."
+  (interactive)
+  (cond ((looking-at "\\s\(") (forward-list 1))
+        (t
+         (backward-char 1)
+         (cond ((looking-at "\\s\)")
+                (forward-char 1) (backward-list 1))
+               (t
+                (while (not (looking-at "\\s("))
+                  (backward-char 1)
+                  (cond ((looking-at "\\s\)")
+                         (message "->> )")
+                         (forward-char 1)
+                         (backward-list 1)
+                         (backward-char 1)))
+                  ))))))
+
+;; http://emacsblog.org/2007/01/17/indent-whole-buffer/
+;; indent whole buffer, remove trailing spaces
+(defun iwb ()
+  "Indent whole buffer."
+  (interactive)
+  (delete-trailing-whitespace)
+  (indent-region (point-min) (point-max) nil)
+  (untabify (point-min) (point-max)))
+
+;; --- Symbol highlighting ---
+(require 'hi-lock)
+
+(defun unhighlight ()
+  "Unhighlight all."
+  (interactive)
+  (unhighlight-regexp t))
+
+(defun unhighlight-all-windows ()
+  "Unhighlight all in all windows."
+  (interactive)
+  (save-selected-window
+    (cl-dolist (x (window-list))
+      (select-window x)
+      (unhighlight-regexp t))))
+
+(defun highlight-symbol ()
+  "Highlight symbol at point."
+  (interactive)
+  (let* ((regexp (hi-lock-regexp-okay (find-tag-default-as-symbol-regexp)))
+         (hi-lock-auto-select-face t)
+         (face (hi-lock-read-face-name)))
+    (highlight-regexp regexp face)))
+
+(defun unhighlight-symbol ()
+  "Unhighlight symbol at point."
+  (interactive)
+  (let ((regexp (hi-lock-regexp-okay (find-tag-default-as-symbol-regexp))))
+    (unhighlight-regexp regexp)))
+
+(defun highlight-symbol-all-windows ()
+  "Highlight symbol at point in all windows."
+  (interactive)
+  (let* ((regexp (hi-lock-regexp-okay (find-tag-default-as-symbol-regexp)))
+         (hi-lock-auto-select-face t)
+         (face (hi-lock-read-face-name)))
+    (save-selected-window
+      (cl-dolist (x (window-list))
+        (select-window x)
+        (highlight-regexp regexp face)))))
+
+(defun unhighlight-symbol-all-windows ()
+  "Highlight symbol at point in all windows."
+  (interactive)
+  (let ((regexp (hi-lock-regexp-okay (find-tag-default-as-symbol-regexp))))
+    (save-selected-window
+      (cl-dolist (x (window-list))
+        (select-window x)
+        (unhighlight-regexp regexp)))))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; AREA 51
