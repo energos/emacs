@@ -359,6 +359,20 @@ Else go to the opening parenthesis one level up."
 (setq package-install-upgrade-built-in t)
 (setq use-package-expand-minimally t)
 
+;; It's Magit!
+;; https://magit.vc/
+(use-package magit
+  :ensure t
+  :bind (("C-x g"         . magit-status)
+         ("H-m"           . magit-status)
+         :map magit-hunk-section-map
+         ("<return>"      . magit-diff-visit-file-other-window)
+         ("<S-return>"    . magit-diff-visit-file)
+         :map magit-mode-map
+         ("<M-tab>"       . nil)
+         :map magit-section-mode-map
+         ("<M-tab>"       . nil)))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; AREA 51
 
