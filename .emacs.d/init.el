@@ -342,6 +342,24 @@ Else go to the opening parenthesis one level up."
         (unhighlight-regexp regexp)))))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; PACKAGES
+
+(require 'package)
+
+(add-to-list 'package-archives
+             '("melpa" . "https://melpa.org/packages/") t)
+
+(setq package-archive-priorities
+      '(("gnu"    . 10)
+        ("nongnu" . 5)
+        ("melpa"  . 0)))
+
+(require 'use-package)
+(setq use-package-always-ensure nil)
+(setq package-install-upgrade-built-in t)
+(setq use-package-expand-minimally t)
+
+;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; AREA 51
 
 (let ((file (expand-file-name "experimental/experimental.el" user-emacs-directory)))
