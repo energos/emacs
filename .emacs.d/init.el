@@ -181,6 +181,9 @@ Move point to the previous position that is the beggining of a symbol."
 (setq hscroll-step 1)                   ; one character horizontal scroll,
 (setq hscroll-margin 0)                 ; on window edges
 
+(setq which-key-idle-delay 3.0)         ; after a 3 seconds delay
+(which-key-mode)                        ; show the possible following key bindings
+
 ;; --- ediff: no control frame, side by side windows ---
 (setq ediff-window-setup-function 'ediff-setup-windows-plain)
 (setq ediff-split-window-function 'split-window-horizontally)
