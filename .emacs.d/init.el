@@ -373,6 +373,33 @@ Else go to the opening parenthesis one level up."
          :map magit-section-mode-map
          ("<M-tab>"       . nil)))
 
+;; Vertico
+;; https://github.com/minad/vertico
+(use-package vertico
+  :ensure t
+  :custom
+  (vertico-count 20)                    ; Show more candidates
+  :init
+  (vertico-mode))
+
+;; Orderless
+;; https://github.com/oantolin/orderless
+(use-package orderless
+  :ensure t
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-overrides '((file (styles basic partial-completion)))))
+
+;; Marginalia
+;; https://github.com/minad/marginalia
+(use-package marginalia
+  :ensure t
+  :bind (
+         :map minibuffer-local-map
+         ("M-A" . marginalia-cycle))
+  :init
+  (marginalia-mode))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; AREA 51
 
