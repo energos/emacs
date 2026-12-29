@@ -398,6 +398,26 @@ Else go to the opening parenthesis one level up."
   :init
   (marginalia-mode))
 
+;; Consult
+;; https://github.com/minad/consult
+(use-package consult
+  :ensure t
+  :bind (("M-s M-g" . consult-grep)
+         ("M-s M-f" . consult-find)
+         ("M-s M-o" . consult-outline)
+         ("M-s M-l" . consult-line)
+         ("M-s M-b" . consult-buffer)
+         ("M-s M-y" . consult-yank-from-kill-ring)
+         ("C-x b"   . consult-buffer)
+         ("C-x B"   . switch-to-buffer)
+         ("H-b"     . consult-buffer)
+         ("H-B"     . switch-to-buffer))
+  :config
+  (consult-customize
+   consult-buffer :preview-key nil)
+  (setq consult-narrow-key "<")
+  (keymap-set consult-narrow-map (concat consult-narrow-key " ?") #'consult-narrow-help))
+
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; AREA 51
 
