@@ -250,14 +250,12 @@ Move point to the previous position that is the beggining of a symbol."
 (set-face-attribute 'highlight nil
                     :background "#294F6E")
 (with-eval-after-load 'ansi-color
-  (message "=== ansi-color loaded by: ===")
   (set-face-attribute 'ansi-color-blue nil
                       :background "#87ceff"
                       :foreground "#87ceff")
   (set-face-attribute 'ansi-color-bright-blue nil
                       :background "#80aaff"
-                      :foreground "#80aaff")
-  (backtrace))
+                      :foreground "#80aaff"))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; DEFUNs
