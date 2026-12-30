@@ -402,7 +402,11 @@ Else go to the opening parenthesis one level up."
 ;; https://github.com/minad/consult
 (use-package consult
   :ensure t
-  :bind (("M-s M-g" . consult-grep)
+  :bind (("M-g f"   . consult-flymake)
+         ("M-g M-f" . consult-flymake)
+         ("M-g g"   . consult-goto-line)
+         ("M-g M-g" . consult-goto-line)
+         ("M-s M-g" . consult-grep)
          ("M-s M-f" . consult-find)
          ("M-s M-o" . consult-outline)
          ("M-s M-l" . consult-line)
@@ -417,6 +421,39 @@ Else go to the opening parenthesis one level up."
    consult-buffer :preview-key nil)
   (setq consult-narrow-key "<")
   (keymap-set consult-narrow-map (concat consult-narrow-key " ?") #'consult-narrow-help))
+
+;; Nerd-icons
+;; https://github.com/rainstormstudio/nerd-icons.el
+;; https://www.nerdfonts.com/
+(use-package nerd-icons
+  :ensure t
+  ;; :config
+  ;; The Nerd Font you want to use in GUI
+  ;; https://www.nerdfonts.com/
+  ;; "Symbols Nerd Font Mono" is the default and is recommended
+  ;; but you can use any other Nerd Font if you want
+  ;; (setq nerd-icons-font-family "Symbols Nerd Font Mono")
+  )
+
+;; Minions
+;; https://github.com/tarsius/minions
+(use-package minions
+  :ensure t
+  :custom
+  (minions-mode-line-lighter "  ")
+  (minions-mode-line-delimiters '("" . ""))
+  (minions-prominent-modes '(flymake-mode))
+  :config
+  (minions-mode))
+
+;; Flymake
+;; https://www.gnu.org/software/emacs/manual/html_mono/flymake.html
+(add-to-list 'elisp-flymake-byte-compile-load-path (expand-file-name "lisp" user-emacs-directory))
+(with-eval-after-load 'flymake
+  (setq python-flymake-command '("pyflakes"))
+  (setq flymake-mode-line-lighter "")
+  (define-key flymake-mode-map (kbd "M-n") 'flymake-goto-next-error)
+  (define-key flymake-mode-map (kbd "M-p") 'flymake-goto-prev-error))
 
 ;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; AREA 51
