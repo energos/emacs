@@ -369,7 +369,10 @@ Else go to the opening parenthesis one level up."
          :map magit-mode-map
          ("<M-tab>"       . nil)
          :map magit-section-mode-map
-         ("<M-tab>"       . nil)))
+         ("<M-tab>"       . nil))
+  :config
+  ;; https://docs.magit.vc/magit/FAQ-_002d-Issues-and-Errors.html#The-mode_002dline-information-isn_0027t-always-up_002dto_002ddate-1
+  (setq auto-revert-check-vc-info t))
 
 ;; Vertico
 ;; https://github.com/minad/vertico
